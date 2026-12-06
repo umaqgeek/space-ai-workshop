@@ -18,6 +18,8 @@ STATES = {site[1] for site in SITES}
 TEXT_FIELDS = {'title': 200, 'location': 100, 'sensor': 200, 'limitations': 2000}
 EDITABLE = set(TEXT_FIELDS) | {'state', 'latitude', 'longitude', 'observation_date',
                               'baseline_date', 'value', 'cloud_cover_pct'}
+IMPORT_FIELDS = EDITABLE | {'id', 'theme', 'metric', 'unit', 'synthetic',
+                           'description', 'quality', 'provenance'}
 
 
 class EditConflict(Exception):
@@ -122,14 +124,38 @@ def import_csv(text):
     """Validate the complete upload before atomically inserting/updating by ID."""
     reader = csv.DictReader(io.StringIO(text.lstrip('\ufeff'), newline=''), strict=True)
     columns = reader.fieldnames
-    allowed = EDITABLE | {'id', 'theme', 'metric', 'unit', 'synthetic',
-                          'description', 'quality', 'provenance'}
+    allowed = IMPORT_FIELDS
     if not columns or 'id' not in columns or len(columns) != len(set(columns)) or set(columns) - allowed:
         raise ValueError('CSV needs an id column, unique headers and supported columns. Use the CSV download as a template.')
     try:
         rows = list(reader)
     except csv.Error as exc:
         raise ValueError(f'Invalid CSV: {exc}')
+    return _import_rows(rows, csv_input=True)
+
+
+def import_json(rows):
+    """Use the same atomic upsert and teaching-data rules for JSON clients."""
+    if not isinstance(rows, list):
+        raise ValueError('records must be an array.')
+    for number, row in enumerate(rows, 1):
+        if not isinstance(row, dict) or 'id' not in row or row.keys() - IMPORT_FIELDS:
+            raise ValueError(f'JSON record {number}: provide an id and supported record fields only.')
+        for key, value in row.items():
+            if key in ('latitude', 'longitude', 'value', 'cloud_cover_pct'):
+                if type(value) not in (int, float) or (type(value) is float and not math.isfinite(value)):
+                    raise ValueError(f'JSON record {number}: {key} must be a finite number.')
+            elif key == 'synthetic':
+                if value is not True:
+                    raise ValueError(f'JSON record {number}: only synthetic=true is supported.')
+            elif key == 'baseline_date' and value is None:
+                continue
+            elif not isinstance(value, str):
+                raise ValueError(f'JSON record {number}: {key} must be text.')
+    return _import_rows(rows, csv_input=False)
+
+
+def _import_rows(rows, csv_input):
     if not 1 <= len(rows) <= 2000:
         raise ValueError('Upload between 1 and 2000 records at a time.')
     path = database_path()
@@ -142,11 +168,11 @@ def import_csv(text):
             current = {r['id']: r for r in _merge(load_records(), connection)}
             seen, updates = set(), []
             added = updated = 0
-            for number, row in enumerate(rows, 2):
+            for number, row in enumerate(rows, 2 if csv_input else 1):
                 try:
-                    if None in row or any(value is None for value in row.values()):
+                    if csv_input and (None in row or any(value is None for value in row.values())):
                         raise ValueError('Column count does not match the header.')
-                    row = {key: value.strip() for key, value in row.items()}
+                    row = {key: value.strip() if isinstance(value, str) else value for key, value in row.items()}
                     record_id = row['id']
                     if not re.fullmatch(r'[A-Z]+-\d{3}', record_id):
                         raise ValueError('ID must use uppercase letters and three digits, e.g. FLOOD-029.')
@@ -170,11 +196,11 @@ def import_csv(text):
                     for key in ('theme', 'metric', 'unit'):
                         if key in row and row[key] != original[key]:
                             raise ValueError(f'{key} must match the application: {original[key]}.')
-                    if 'synthetic' in row and row['synthetic'].lower() != 'true':
+                    if 'synthetic' in row and (row['synthetic'].lower() != 'true' if csv_input else row['synthetic'] is not True):
                         raise ValueError('Only synthetic teaching data (synthetic=True) is supported.')
                     changes = {key: value for key, value in row.items() if key in EDITABLE}
                     for key in ('latitude', 'longitude', 'value', 'cloud_cover_pct'):
-                        if key in changes:
+                        if csv_input and key in changes:
                             try:
                                 changes[key] = float(changes[key])
                             except ValueError:
@@ -184,7 +210,8 @@ def import_csv(text):
                     validated = validated_edit(original, changes) if changes else original
                     updates.append((record_id, json.dumps(validated, allow_nan=False)))
                 except ValueError as exc:
-                    raise ValueError(f'CSV row {number}: {exc}')
+                    label = 'CSV row' if csv_input else 'JSON record'
+                    raise ValueError(f'{label} {number}: {exc}')
             connection.executemany('INSERT OR REPLACE INTO edits (id, body) VALUES (?, ?)', updates)
             connection.commit()
         except Exception:

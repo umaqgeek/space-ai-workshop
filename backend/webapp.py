@@ -10,9 +10,9 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from rag_server.rag import ask, SYSTEM_PROMPT
-from backend import admin, quiz
+from backend import admin, quiz, integrations
 from data import chat_store
-from data.record_store import get_records, update_record, export_records, import_csv, EditConflict, RecordNotFound
+from data.record_store import get_records, update_record, export_records, import_csv, import_json, EditConflict, RecordNotFound
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BODY = 16_384
@@ -98,7 +98,7 @@ class Request:
     def do_POST(self):
         path = urlsplit(self.path).path
         edit = re.fullmatch(r'/api/records/([A-Z]+-\d{3})', path)
-        importing = path == '/api/records/import'
+        importing = path in ('/api/records/import', '/api/v1/records/import')
         admin_route = path in ('/api/admin/login', '/api/admin/logout', '/api/admin/settings')
         quiz_route = path in ('/api/quiz/register', '/api/quiz/answer', '/api/admin/quiz')
         if path != '/api/ask' and not edit and not importing and not admin_route and not quiz_route:
@@ -113,9 +113,16 @@ class Request:
             if (edit or importing) and not permissions['allow_record_updates'] and not admin.is_admin(authorization):
                 return self.respond({'error': 'Record updates and CSV uploads are disabled by an admin.'}, 403)
             if importing:
-                if self.headers.get('Content-Type', '').split(';')[0].strip().lower() != 'text/csv':
-                    return self.respond({'error': 'CSV uploads require text/csv.'}, 415)
-                result = import_csv(self.rfile.read(size).decode('utf-8-sig'))
+                mime = self.headers.get('Content-Type', '').split(';')[0].strip().lower()
+                if path == '/api/v1/records/import' and mime == 'application/json':
+                    data = json.loads(self.rfile.read(size))
+                    if not isinstance(data, dict) or data.keys() != {'records'}:
+                        raise ValueError('Provide a JSON object containing only records.')
+                    result = import_json(data['records'])
+                elif mime == 'text/csv':
+                    result = import_csv(self.rfile.read(size).decode('utf-8-sig'))
+                else:
+                    return self.respond({'error': 'Use text/csv or application/json for integration imports.' if path.startswith('/api/v1/') else 'CSV uploads require text/csv.'}, 415)
                 return self.respond(dict(result, records=get_records()))
             data = json.loads(self.rfile.read(size))
             if not isinstance(data, dict):
@@ -185,6 +192,33 @@ class Request:
 
 def dispatch(method, path, headers, body):
     request = Request(path, headers, body)
+    parsed = urlsplit(path)
+    if parsed.path == '/api/v1' or parsed.path.startswith('/api/v1/'):
+        failure = integrations.authorize(headers)
+        if failure:
+            status, response_headers, content = request.respond(*failure)
+            return status, response_headers, b'' if method == 'HEAD' else content
+        try:
+            if method in ('GET', 'HEAD'):
+                status, response_headers, content = integrations.get(request, parsed.path, parsed.query)
+                return status, response_headers, b'' if method == 'HEAD' else content
+            if method == 'POST' and parsed.path == '/api/v1/records/import':
+                return request.do_POST()
+            edit = re.fullmatch(r'/api/v1/records/([A-Z]+-\d{3})', parsed.path)
+            if method == 'POST' and edit:
+                request.path = '/api/records/' + edit.group(1)
+                return request.do_POST()
+            if parsed.path == '/api/v1/ask' and method == 'POST':
+                if headers.get('Content-Type', '').split(';')[0].strip().lower() != 'application/json':
+                    return request.respond({'error': 'Questions require application/json.'}, 415)
+                # Reuse validation, admin restrictions, citations and conversation storage.
+                request.path = '/api/ask'
+                return request.do_POST()
+            return request.respond({'error': 'Method not allowed'}, 405)
+        except (ValueError, TypeError) as exc:
+            return request.respond({'error': str(exc)}, 400)
+        except (OSError, sqlite3.Error):
+            return request.respond({'error': 'Integration storage is unavailable. Try again.'}, 503)
     if method in ('GET', 'HEAD'):
         status, response_headers, content = request.do_GET()
         return status, response_headers, b'' if method == 'HEAD' else content

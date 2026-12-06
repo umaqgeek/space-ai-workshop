@@ -209,6 +209,80 @@ validation rolls back the batch. Imports and edits share one SQLite table.
 Only the importing browser refreshes automatically; other open browsers must
 reload to display the latest records.
 
+## Student workspace integrations (BXC and ADIL)
+
+The ICAIC 2026 deck proposes BXC access to SpaceLab and evidence access for
+ADIL. Students can use the following versioned API to inspect and update the
+same dataset used by the Explorer, answers and downloads. Telemetry submission
+and verification belong to CubeSat Mission Control and are not implemented here.
+Weather, lunar, LMS and Career System records are not available in this dataset.
+
+Set `SPACELAB_INTEGRATION_TOKEN` on the server to a random secret and give it to
+authorised student workspaces. Every `/api/v1/*` request requires
+`Authorization: Bearer <token>`. Without server configuration these routes return
+503; a missing or incorrect token returns 401. Rotating the environment value
+revokes the old token. Use HTTPS for hosted requests and keep the token out of
+committed code and browser scripts. This is a shared workshop credential with
+access to the whole teaching dataset, without individual student accounts or
+per-record permissions. Existing browser API routes retain their workshop access
+behavior; adding this token does not make the existing dataset private.
+
+| Method and route | Purpose |
+| --- | --- |
+| `GET /api/v1/catalog` | Supported collections, metric units, counts and integration routes |
+| `GET /api/v1/records` | Filtered, paginated current dataset |
+| `GET /api/v1/records/{id}` | Retrieve one record, including its source, dates and limitations |
+| `POST /api/v1/records/{id}` | Conflict-checked edit: `{"original": <full fetched record>, "changes": {"value": 150}}` |
+| `POST /api/v1/records/import` | Atomic JSON or CSV upsert into the existing dataset |
+| `POST /api/v1/ask` | Existing cited-answer API and session handling, with integration authentication |
+
+Record queries accept `theme`, `state`, `location`, `start_date`, `end_date`,
+`bbox`, `limit`, `offset` and `format`. State/location match full names without
+case sensitivity. Dates use `YYYY-MM-DD` and filter observation dates inclusively.
+`bbox=west,south,east,north` uses longitude/latitude degrees and cannot cross the
+antimeridian. Supported formats are `json` (default), `geojson` and `csv`.
+Results sort by record ID. `limit` defaults to 100 (maximum 2,000) and `offset`
+defaults to zero (maximum 1,000,000). JSON returns
+`{"records": [...], "total": 103, "limit": 100, "offset": 0, "next_offset": 100}`;
+GeoJSON returns a FeatureCollection with the same pagination fields. CSV returns
+the selected page with headers, including when empty. Pagination reflects the
+current dataset on each request; concurrent additions can shift later pages.
+
+For example, update one existing observation from a student workspace:
+
+```sh
+# Set SPACELAB_URL to the running server URL and SPACELAB_INTEGRATION_TOKEN
+# to the credential supplied by the instructor.
+curl --fail-with-body "$SPACELAB_URL/api/v1/records/import" \
+  -H "Authorization: Bearer $SPACELAB_INTEGRATION_TOKEN" \
+  -H 'Content-Type: application/json' \
+  --data '{"records":[{"id":"FLOOD-001","value":150}]}'
+
+# Verify the saved value and regenerated description.
+curl --fail-with-body "$SPACELAB_URL/api/v1/records/FLOOD-001" \
+  -H "Authorization: Bearer $SPACELAB_INTEGRATION_TOKEN"
+```
+
+JSON imports require an object containing only `records`, an array of 1–2,000
+objects, up to 2 MB per request. Existing IDs accept partial updates; different
+objects may supply different fields. Omitted fields and records are preserved.
+Numbers must be JSON numbers, `synthetic` must be boolean `true` when supplied,
+and an absent baseline uses JSON `null`. New IDs require the same complete
+editable fields, supported theme and synthetic flag as CSV imports above.
+Source labels and generated descriptions/quality follow the existing teaching
+data policy; uploaded description, quality and provenance are ignored.
+CSV clients send `Content-Type: text/csv` with the existing upload schema.
+
+Imports return `added`, `updated` and the complete current `records` array.
+Invalid rows, unsupported fields and duplicate IDs reject the entire batch with
+400 and a row/record number. Imports overwrite supplied fields in matching IDs;
+use the single-record edit route with `original` when stale-write detection is
+needed (409 on conflict). A missing single record returns 404. Unsupported import
+content types return 415 and oversized bodies return 413. Admin settings still
+disable both integration update routes and restrict AI/web search as configured.
+Changes persist in the same SQLite store and are visible on the next read;
+open browser tabs must reload. The existing Heroku storage limitations apply.
+
 The Architecture page lists the component folders and their responsibilities:
 `frontend/` for the browser, `backend/` for the API gateway, `rag_server/` for
 retrieval and AI context, `data/` for datasets, CSV validation and SQLite storage, `docs/` for diagrams

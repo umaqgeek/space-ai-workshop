@@ -11,18 +11,28 @@ boundaries or a record of an actual event.
 
 | File | Purpose |
 | --- | --- |
-| `observations.json` | Bundled seed input: 103 source records |
+| `observations.json` | Bundled seed input: 138 source records |
 | `observations.csv` | Bundled seed records for spreadsheets; the app download exports current data |
 | `observations.geojson` | The same records as WGS84 Point features, longitude first |
 | `practice-queries.json` | Questions, expected source IDs and discussion points |
 
-The bundled seed corpus covers **28 locations across all 13 Malaysian states and three federal
-territories**, including Sabah, Sarawak and Labuan. Each location has flood,
-vegetation and land-use records (84 total); 19 locations also have coastal
+The bundled seed corpus covers **38 locations across all 13 Malaysian states, three federal
+territories and Singapore’s five planning regions**, including Sabah, Sarawak and Labuan. Each location has flood,
+vegetation and land-use records (114 total); 24 locations also have coastal
 records. Inland locations, including **Shah Alam and Hulu Langat, deliberately
 have no coastal records** to support the evidence-insufficiency exercise.
 The generator lists all places, states, approximate coordinates and coastal
-scenario flags. Original Selangor citation IDs and values remain stable.
+scenario flags. Original Malaysian citation IDs and values remain stable.
+
+Singapore is a city-state, so its subdivisions use the five URA planning regions
+rather than states: Central, East, North, North-East and West. Each region has
+two sample locations, for 35 Singapore observations (10 each for flood,
+vegetation and land-use, plus five coastal examples). The existing `state`
+column stores the planning region for compatibility with editing and CSV imports.
+The app derives the country from this field. Regional terminology follows
+[URA regional plans](https://www.ura.gov.sg/land-planning/master-plan/master-plan-2025/regional-plans/).
+The Data Explorer includes a country filter and an enlarged, locally bundled
+Singapore outline with location markers. Measurements remain entirely fictional.
 
 Every bundled seed observation is dated **2026-10-15**. Change metrics compare against the
 fictional baseline **2025-10-15**. No time series, live monitoring, predictions,
@@ -33,7 +43,7 @@ population exposure, elevation, rainfall, legal ownership or imagery is included
 | Field | Meaning |
 | --- | --- |
 | `id` | Stable citation ID; e.g. `FLOOD-001` |
-| `title`, `location`, `state` | Display name and place context |
+| `title`, `location`, `state` | Display name and place context; `state` holds a Malaysian state/territory or Singapore planning region |
 | `latitude`, `longitude` | Approximate decimal-degree place reference; WGS84 |
 | `theme` | `flood`, `vegetation`, `land-use`, or `coastal` |
 | `observation_date` | Fictional observation date, ISO 8601 |

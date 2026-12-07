@@ -8,6 +8,7 @@ import urllib.request
 from pathlib import Path
 
 from rag_server.conversation import MAX_TURNS, prompt_context, retrieval_question
+from data.generate_data import country_for_state
 
 DATA_PATH = Path(__file__).resolve().parents[1] / 'data' / 'sample-data' / 'observations.json'
 STOP = set('a an the is are was were of in on at to for and or with from what which how can could does do tell me about show please explain compare between there this that using data records observation observations satellite malaysia'.split())
@@ -71,12 +72,14 @@ def retrieve(question, records, theme='all'):
     query = tokens(question)
     query_set = set(query)
     def mentioned(name):
-        return re.search(r'\b' + re.escape(name) + r'\b', question, re.I) is not None
+        return re.search(r'(?<![\w-])' + re.escape(name) + r'(?![\w-])', question, re.I) is not None
 
     places = {r['location'] for r in records if mentioned(r['location'])}
     states = {r['state'] for r in records if mentioned(r['state'])}
+    countries = {name for name in ('Malaysia', 'Singapore') if mentioned(name)}
     topics = {t for t, keyword in THEME_TOKENS.items() if keyword in query_set}
     candidates = [r for r in records if (theme == 'all' or r['theme'] == theme)
+                  and (not countries or country_for_state(r['state']) in countries)
                   and (r['location'] in places if places else not states or r['state'] in states)
                   and (not topics or r['theme'] in topics)]
     ranking = ranking_request(question)
@@ -87,11 +90,11 @@ def retrieve(question, records, theme='all'):
         ordered = sorted(candidates, key=lambda r: (r['value'] if ranking['ascending'] else -r['value'], r['id']))
         count = ranking['count']
         return [dict(r) for r in (ordered if count is None else ordered[:count])]
-    if listing_request(question) and (topics or places or states or theme != 'all'
+    if listing_request(question) and (topics or places or states or countries or theme != 'all'
                                      or re.search(r'\b(records|observations|dataset|data)\b', question, re.I)):
         return [dict(r) for r in candidates]
 
-    docs = [tokens(' '.join(str(r.get(key, '')) for key in
+    docs = [tokens(country_for_state(r['state']) + ' ' + ' '.join(str(r.get(key, '')) for key in
                             ('title', 'location', 'state', 'theme', 'sensor', 'description', 'limitations'))) for r in candidates]
     if not docs or not query:
         return []

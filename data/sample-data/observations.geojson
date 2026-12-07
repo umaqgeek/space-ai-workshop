@@ -874,6 +874,316 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          103.8607,
+          1.2834
+        ]
+      },
+      "properties": {
+        "id": "FLOOD-029",
+        "title": "Marina Bay \u00b7 Flood observation",
+        "location": "Marina Bay",
+        "state": "Central Region",
+        "latitude": 1.2834,
+        "longitude": 103.8607,
+        "theme": "flood",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-1-like radar",
+        "metric": "inundated_area_ha",
+        "value": 186,
+        "unit": "ha",
+        "cloud_cover_pct": 0,
+        "quality": "usable for classroom exercise",
+        "description": "Radar-like classification indicates 186 ha of possible surface water in the fictional study area. This is an observation, not a flood forecast.",
+        "limitations": "Radar can observe through clouds, but permanent water, wet soil and radar shadow can cause false detections. Ground verification is needed.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8352,
+          1.3526
+        ]
+      },
+      "properties": {
+        "id": "FLOOD-030",
+        "title": "Bishan \u00b7 Flood observation",
+        "location": "Bishan",
+        "state": "Central Region",
+        "latitude": 1.3526,
+        "longitude": 103.8352,
+        "theme": "flood",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-1-like radar",
+        "metric": "inundated_area_ha",
+        "value": 223,
+        "unit": "ha",
+        "cloud_cover_pct": 0,
+        "quality": "usable for classroom exercise",
+        "description": "Radar-like classification indicates 223 ha of possible surface water in the fictional study area. This is an observation, not a flood forecast.",
+        "limitations": "Radar can observe through clouds, but permanent water, wet soil and radar shadow can cause false detections. Ground verification is needed.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.9568,
+          1.3496
+        ]
+      },
+      "properties": {
+        "id": "FLOOD-031",
+        "title": "Tampines \u00b7 Flood observation",
+        "location": "Tampines",
+        "state": "East Region",
+        "latitude": 1.3496,
+        "longitude": 103.9568,
+        "theme": "flood",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-1-like radar",
+        "metric": "inundated_area_ha",
+        "value": 40,
+        "unit": "ha",
+        "cloud_cover_pct": 0,
+        "quality": "usable for classroom exercise",
+        "description": "Radar-like classification indicates 40 ha of possible surface water in the fictional study area. This is an observation, not a flood forecast.",
+        "limitations": "Radar can observe through clouds, but permanent water, wet soil and radar shadow can cause false detections. Ground verification is needed.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.9915,
+          1.3644
+        ]
+      },
+      "properties": {
+        "id": "FLOOD-032",
+        "title": "Changi \u00b7 Flood observation",
+        "location": "Changi",
+        "state": "East Region",
+        "latitude": 1.3644,
+        "longitude": 103.9915,
+        "theme": "flood",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-1-like radar",
+        "metric": "inundated_area_ha",
+        "value": 77,
+        "unit": "ha",
+        "cloud_cover_pct": 0,
+        "quality": "usable for classroom exercise",
+        "description": "Radar-like classification indicates 77 ha of possible surface water in the fictional study area. This is an observation, not a flood forecast.",
+        "limitations": "Radar can observe through clouds, but permanent water, wet soil and radar shadow can cause false detections. Ground verification is needed.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.789,
+          1.4382
+        ]
+      },
+      "properties": {
+        "id": "FLOOD-033",
+        "title": "Woodlands \u00b7 Flood observation",
+        "location": "Woodlands",
+        "state": "North Region",
+        "latitude": 1.4382,
+        "longitude": 103.789,
+        "theme": "flood",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-1-like radar",
+        "metric": "inundated_area_ha",
+        "value": 114,
+        "unit": "ha",
+        "cloud_cover_pct": 0,
+        "quality": "usable for classroom exercise",
+        "description": "Radar-like classification indicates 114 ha of possible surface water in the fictional study area. This is an observation, not a flood forecast.",
+        "limitations": "Radar can observe through clouds, but permanent water, wet soil and radar shadow can cause false detections. Ground verification is needed.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8354,
+          1.4304
+        ]
+      },
+      "properties": {
+        "id": "FLOOD-034",
+        "title": "Yishun \u00b7 Flood observation",
+        "location": "Yishun",
+        "state": "North Region",
+        "latitude": 1.4304,
+        "longitude": 103.8354,
+        "theme": "flood",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-1-like radar",
+        "metric": "inundated_area_ha",
+        "value": 151,
+        "unit": "ha",
+        "cloud_cover_pct": 0,
+        "quality": "usable for classroom exercise",
+        "description": "Radar-like classification indicates 151 ha of possible surface water in the fictional study area. This is an observation, not a flood forecast.",
+        "limitations": "Radar can observe through clouds, but permanent water, wet soil and radar shadow can cause false detections. Ground verification is needed.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.9072,
+          1.3984
+        ]
+      },
+      "properties": {
+        "id": "FLOOD-035",
+        "title": "Punggol \u00b7 Flood observation",
+        "location": "Punggol",
+        "state": "North-East Region",
+        "latitude": 1.3984,
+        "longitude": 103.9072,
+        "theme": "flood",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-1-like radar",
+        "metric": "inundated_area_ha",
+        "value": 188,
+        "unit": "ha",
+        "cloud_cover_pct": 0,
+        "quality": "usable for classroom exercise",
+        "description": "Radar-like classification indicates 188 ha of possible surface water in the fictional study area. This is an observation, not a flood forecast.",
+        "limitations": "Radar can observe through clouds, but permanent water, wet soil and radar shadow can cause false detections. Ground verification is needed.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8914,
+          1.3868
+        ]
+      },
+      "properties": {
+        "id": "FLOOD-036",
+        "title": "Sengkang \u00b7 Flood observation",
+        "location": "Sengkang",
+        "state": "North-East Region",
+        "latitude": 1.3868,
+        "longitude": 103.8914,
+        "theme": "flood",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-1-like radar",
+        "metric": "inundated_area_ha",
+        "value": 225,
+        "unit": "ha",
+        "cloud_cover_pct": 0,
+        "quality": "usable for classroom exercise",
+        "description": "Radar-like classification indicates 225 ha of possible surface water in the fictional study area. This is an observation, not a flood forecast.",
+        "limitations": "Radar can observe through clouds, but permanent water, wet soil and radar shadow can cause false detections. Ground verification is needed.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.7436,
+          1.3329
+        ]
+      },
+      "properties": {
+        "id": "FLOOD-037",
+        "title": "Jurong East \u00b7 Flood observation",
+        "location": "Jurong East",
+        "state": "West Region",
+        "latitude": 1.3329,
+        "longitude": 103.7436,
+        "theme": "flood",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-1-like radar",
+        "metric": "inundated_area_ha",
+        "value": 42,
+        "unit": "ha",
+        "cloud_cover_pct": 0,
+        "quality": "usable for classroom exercise",
+        "description": "Radar-like classification indicates 42 ha of possible surface water in the fictional study area. This is an observation, not a flood forecast.",
+        "limitations": "Radar can observe through clouds, but permanent water, wet soil and radar shadow can cause false detections. Ground verification is needed.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.6339,
+          1.2949
+        ]
+      },
+      "properties": {
+        "id": "FLOOD-038",
+        "title": "Tuas \u00b7 Flood observation",
+        "location": "Tuas",
+        "state": "West Region",
+        "latitude": 1.2949,
+        "longitude": 103.6339,
+        "theme": "flood",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-1-like radar",
+        "metric": "inundated_area_ha",
+        "value": 79,
+        "unit": "ha",
+        "cloud_cover_pct": 0,
+        "quality": "usable for classroom exercise",
+        "description": "Radar-like classification indicates 79 ha of possible surface water in the fictional study area. This is an observation, not a flood forecast.",
+        "limitations": "Radar can observe through clouds, but permanent water, wet soil and radar shadow can cause false detections. Ground verification is needed.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           101.4456,
           3.0449
         ]
@@ -1732,6 +2042,316 @@
         "cloud_cover_pct": 31,
         "quality": "limited",
         "description": "The fictional vegetation index (NDVI) is 0.43. Higher NDVI can indicate greener vegetation; it does not establish crop health or species.",
+        "limitations": "Clouds and mixed pixels affect optical observations. NDVI alone cannot diagnose disease or establish biodiversity.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8607,
+          1.2834
+        ]
+      },
+      "properties": {
+        "id": "VEGETATION-029",
+        "title": "Marina Bay \u00b7 Vegetation condition",
+        "location": "Marina Bay",
+        "state": "Central Region",
+        "latitude": 1.2834,
+        "longitude": 103.8607,
+        "theme": "vegetation",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-2-like optical",
+        "metric": "ndvi",
+        "value": 0.56,
+        "unit": "index",
+        "cloud_cover_pct": 9,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional vegetation index (NDVI) is 0.56. Higher NDVI can indicate greener vegetation; it does not establish crop health or species.",
+        "limitations": "Clouds and mixed pixels affect optical observations. NDVI alone cannot diagnose disease or establish biodiversity.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8352,
+          1.3526
+        ]
+      },
+      "properties": {
+        "id": "VEGETATION-030",
+        "title": "Bishan \u00b7 Vegetation condition",
+        "location": "Bishan",
+        "state": "Central Region",
+        "latitude": 1.3526,
+        "longitude": 103.8352,
+        "theme": "vegetation",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-2-like optical",
+        "metric": "ndvi",
+        "value": 0.69,
+        "unit": "index",
+        "cloud_cover_pct": 16,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional vegetation index (NDVI) is 0.69. Higher NDVI can indicate greener vegetation; it does not establish crop health or species.",
+        "limitations": "Clouds and mixed pixels affect optical observations. NDVI alone cannot diagnose disease or establish biodiversity.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.9568,
+          1.3496
+        ]
+      },
+      "properties": {
+        "id": "VEGETATION-031",
+        "title": "Tampines \u00b7 Vegetation condition",
+        "location": "Tampines",
+        "state": "East Region",
+        "latitude": 1.3496,
+        "longitude": 103.9568,
+        "theme": "vegetation",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-2-like optical",
+        "metric": "ndvi",
+        "value": 0.82,
+        "unit": "index",
+        "cloud_cover_pct": 18,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional vegetation index (NDVI) is 0.82. Higher NDVI can indicate greener vegetation; it does not establish crop health or species.",
+        "limitations": "Clouds and mixed pixels affect optical observations. NDVI alone cannot diagnose disease or establish biodiversity.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.9915,
+          1.3644
+        ]
+      },
+      "properties": {
+        "id": "VEGETATION-032",
+        "title": "Changi \u00b7 Vegetation condition",
+        "location": "Changi",
+        "state": "East Region",
+        "latitude": 1.3644,
+        "longitude": 103.9915,
+        "theme": "vegetation",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-2-like optical",
+        "metric": "ndvi",
+        "value": 0.46,
+        "unit": "index",
+        "cloud_cover_pct": 24,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional vegetation index (NDVI) is 0.46. Higher NDVI can indicate greener vegetation; it does not establish crop health or species.",
+        "limitations": "Clouds and mixed pixels affect optical observations. NDVI alone cannot diagnose disease or establish biodiversity.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.789,
+          1.4382
+        ]
+      },
+      "properties": {
+        "id": "VEGETATION-033",
+        "title": "Woodlands \u00b7 Vegetation condition",
+        "location": "Woodlands",
+        "state": "North Region",
+        "latitude": 1.4382,
+        "longitude": 103.789,
+        "theme": "vegetation",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-2-like optical",
+        "metric": "ndvi",
+        "value": 0.59,
+        "unit": "index",
+        "cloud_cover_pct": 12,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional vegetation index (NDVI) is 0.59. Higher NDVI can indicate greener vegetation; it does not establish crop health or species.",
+        "limitations": "Clouds and mixed pixels affect optical observations. NDVI alone cannot diagnose disease or establish biodiversity.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8354,
+          1.4304
+        ]
+      },
+      "properties": {
+        "id": "VEGETATION-034",
+        "title": "Yishun \u00b7 Vegetation condition",
+        "location": "Yishun",
+        "state": "North Region",
+        "latitude": 1.4304,
+        "longitude": 103.8354,
+        "theme": "vegetation",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-2-like optical",
+        "metric": "ndvi",
+        "value": 0.72,
+        "unit": "index",
+        "cloud_cover_pct": 31,
+        "quality": "limited",
+        "description": "The fictional vegetation index (NDVI) is 0.72. Higher NDVI can indicate greener vegetation; it does not establish crop health or species.",
+        "limitations": "Clouds and mixed pixels affect optical observations. NDVI alone cannot diagnose disease or establish biodiversity.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.9072,
+          1.3984
+        ]
+      },
+      "properties": {
+        "id": "VEGETATION-035",
+        "title": "Punggol \u00b7 Vegetation condition",
+        "location": "Punggol",
+        "state": "North-East Region",
+        "latitude": 1.3984,
+        "longitude": 103.9072,
+        "theme": "vegetation",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-2-like optical",
+        "metric": "ndvi",
+        "value": 0.36,
+        "unit": "index",
+        "cloud_cover_pct": 9,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional vegetation index (NDVI) is 0.36. Higher NDVI can indicate greener vegetation; it does not establish crop health or species.",
+        "limitations": "Clouds and mixed pixels affect optical observations. NDVI alone cannot diagnose disease or establish biodiversity.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8914,
+          1.3868
+        ]
+      },
+      "properties": {
+        "id": "VEGETATION-036",
+        "title": "Sengkang \u00b7 Vegetation condition",
+        "location": "Sengkang",
+        "state": "North-East Region",
+        "latitude": 1.3868,
+        "longitude": 103.8914,
+        "theme": "vegetation",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-2-like optical",
+        "metric": "ndvi",
+        "value": 0.49,
+        "unit": "index",
+        "cloud_cover_pct": 16,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional vegetation index (NDVI) is 0.49. Higher NDVI can indicate greener vegetation; it does not establish crop health or species.",
+        "limitations": "Clouds and mixed pixels affect optical observations. NDVI alone cannot diagnose disease or establish biodiversity.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.7436,
+          1.3329
+        ]
+      },
+      "properties": {
+        "id": "VEGETATION-037",
+        "title": "Jurong East \u00b7 Vegetation condition",
+        "location": "Jurong East",
+        "state": "West Region",
+        "latitude": 1.3329,
+        "longitude": 103.7436,
+        "theme": "vegetation",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-2-like optical",
+        "metric": "ndvi",
+        "value": 0.62,
+        "unit": "index",
+        "cloud_cover_pct": 18,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional vegetation index (NDVI) is 0.62. Higher NDVI can indicate greener vegetation; it does not establish crop health or species.",
+        "limitations": "Clouds and mixed pixels affect optical observations. NDVI alone cannot diagnose disease or establish biodiversity.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.6339,
+          1.2949
+        ]
+      },
+      "properties": {
+        "id": "VEGETATION-038",
+        "title": "Tuas \u00b7 Vegetation condition",
+        "location": "Tuas",
+        "state": "West Region",
+        "latitude": 1.2949,
+        "longitude": 103.6339,
+        "theme": "vegetation",
+        "observation_date": "2026-10-15",
+        "baseline_date": null,
+        "sensor": "Sentinel-2-like optical",
+        "metric": "ndvi",
+        "value": 0.75,
+        "unit": "index",
+        "cloud_cover_pct": 24,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional vegetation index (NDVI) is 0.75. Higher NDVI can indicate greener vegetation; it does not establish crop health or species.",
         "limitations": "Clouds and mixed pixels affect optical observations. NDVI alone cannot diagnose disease or establish biodiversity.",
         "synthetic": true,
         "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
@@ -2610,6 +3230,316 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          103.8607,
+          1.2834
+        ]
+      },
+      "properties": {
+        "id": "LANDUSE-029",
+        "title": "Marina Bay \u00b7 Land-use change",
+        "location": "Marina Bay",
+        "state": "Central Region",
+        "latitude": 1.2834,
+        "longitude": 103.8607,
+        "theme": "land-use",
+        "observation_date": "2026-10-15",
+        "baseline_date": "2025-10-15",
+        "sensor": "Landsat-like optical",
+        "metric": "built_up_change_ha",
+        "value": 56,
+        "unit": "ha",
+        "cloud_cover_pct": 9,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional comparison from 2025-10-15 to 2026-10-15 shows 56 ha classified as newly built-up land.",
+        "limitations": "Classification changes may reflect seasonal differences or misclassification. This is not evidence of legal status, ownership or planning approval.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8352,
+          1.3526
+        ]
+      },
+      "properties": {
+        "id": "LANDUSE-030",
+        "title": "Bishan \u00b7 Land-use change",
+        "location": "Bishan",
+        "state": "Central Region",
+        "latitude": 1.3526,
+        "longitude": 103.8352,
+        "theme": "land-use",
+        "observation_date": "2026-10-15",
+        "baseline_date": "2025-10-15",
+        "sensor": "Landsat-like optical",
+        "metric": "built_up_change_ha",
+        "value": 67,
+        "unit": "ha",
+        "cloud_cover_pct": 16,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional comparison from 2025-10-15 to 2026-10-15 shows 67 ha classified as newly built-up land.",
+        "limitations": "Classification changes may reflect seasonal differences or misclassification. This is not evidence of legal status, ownership or planning approval.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.9568,
+          1.3496
+        ]
+      },
+      "properties": {
+        "id": "LANDUSE-031",
+        "title": "Tampines \u00b7 Land-use change",
+        "location": "Tampines",
+        "state": "East Region",
+        "latitude": 1.3496,
+        "longitude": 103.9568,
+        "theme": "land-use",
+        "observation_date": "2026-10-15",
+        "baseline_date": "2025-10-15",
+        "sensor": "Landsat-like optical",
+        "metric": "built_up_change_ha",
+        "value": 13,
+        "unit": "ha",
+        "cloud_cover_pct": 18,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional comparison from 2025-10-15 to 2026-10-15 shows 13 ha classified as newly built-up land.",
+        "limitations": "Classification changes may reflect seasonal differences or misclassification. This is not evidence of legal status, ownership or planning approval.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.9915,
+          1.3644
+        ]
+      },
+      "properties": {
+        "id": "LANDUSE-032",
+        "title": "Changi \u00b7 Land-use change",
+        "location": "Changi",
+        "state": "East Region",
+        "latitude": 1.3644,
+        "longitude": 103.9915,
+        "theme": "land-use",
+        "observation_date": "2026-10-15",
+        "baseline_date": "2025-10-15",
+        "sensor": "Landsat-like optical",
+        "metric": "built_up_change_ha",
+        "value": 24,
+        "unit": "ha",
+        "cloud_cover_pct": 24,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional comparison from 2025-10-15 to 2026-10-15 shows 24 ha classified as newly built-up land.",
+        "limitations": "Classification changes may reflect seasonal differences or misclassification. This is not evidence of legal status, ownership or planning approval.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.789,
+          1.4382
+        ]
+      },
+      "properties": {
+        "id": "LANDUSE-033",
+        "title": "Woodlands \u00b7 Land-use change",
+        "location": "Woodlands",
+        "state": "North Region",
+        "latitude": 1.4382,
+        "longitude": 103.789,
+        "theme": "land-use",
+        "observation_date": "2026-10-15",
+        "baseline_date": "2025-10-15",
+        "sensor": "Landsat-like optical",
+        "metric": "built_up_change_ha",
+        "value": 35,
+        "unit": "ha",
+        "cloud_cover_pct": 12,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional comparison from 2025-10-15 to 2026-10-15 shows 35 ha classified as newly built-up land.",
+        "limitations": "Classification changes may reflect seasonal differences or misclassification. This is not evidence of legal status, ownership or planning approval.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8354,
+          1.4304
+        ]
+      },
+      "properties": {
+        "id": "LANDUSE-034",
+        "title": "Yishun \u00b7 Land-use change",
+        "location": "Yishun",
+        "state": "North Region",
+        "latitude": 1.4304,
+        "longitude": 103.8354,
+        "theme": "land-use",
+        "observation_date": "2026-10-15",
+        "baseline_date": "2025-10-15",
+        "sensor": "Landsat-like optical",
+        "metric": "built_up_change_ha",
+        "value": 46,
+        "unit": "ha",
+        "cloud_cover_pct": 31,
+        "quality": "limited",
+        "description": "The fictional comparison from 2025-10-15 to 2026-10-15 shows 46 ha classified as newly built-up land.",
+        "limitations": "Classification changes may reflect seasonal differences or misclassification. This is not evidence of legal status, ownership or planning approval.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.9072,
+          1.3984
+        ]
+      },
+      "properties": {
+        "id": "LANDUSE-035",
+        "title": "Punggol \u00b7 Land-use change",
+        "location": "Punggol",
+        "state": "North-East Region",
+        "latitude": 1.3984,
+        "longitude": 103.9072,
+        "theme": "land-use",
+        "observation_date": "2026-10-15",
+        "baseline_date": "2025-10-15",
+        "sensor": "Landsat-like optical",
+        "metric": "built_up_change_ha",
+        "value": 57,
+        "unit": "ha",
+        "cloud_cover_pct": 9,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional comparison from 2025-10-15 to 2026-10-15 shows 57 ha classified as newly built-up land.",
+        "limitations": "Classification changes may reflect seasonal differences or misclassification. This is not evidence of legal status, ownership or planning approval.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8914,
+          1.3868
+        ]
+      },
+      "properties": {
+        "id": "LANDUSE-036",
+        "title": "Sengkang \u00b7 Land-use change",
+        "location": "Sengkang",
+        "state": "North-East Region",
+        "latitude": 1.3868,
+        "longitude": 103.8914,
+        "theme": "land-use",
+        "observation_date": "2026-10-15",
+        "baseline_date": "2025-10-15",
+        "sensor": "Landsat-like optical",
+        "metric": "built_up_change_ha",
+        "value": 68,
+        "unit": "ha",
+        "cloud_cover_pct": 16,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional comparison from 2025-10-15 to 2026-10-15 shows 68 ha classified as newly built-up land.",
+        "limitations": "Classification changes may reflect seasonal differences or misclassification. This is not evidence of legal status, ownership or planning approval.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.7436,
+          1.3329
+        ]
+      },
+      "properties": {
+        "id": "LANDUSE-037",
+        "title": "Jurong East \u00b7 Land-use change",
+        "location": "Jurong East",
+        "state": "West Region",
+        "latitude": 1.3329,
+        "longitude": 103.7436,
+        "theme": "land-use",
+        "observation_date": "2026-10-15",
+        "baseline_date": "2025-10-15",
+        "sensor": "Landsat-like optical",
+        "metric": "built_up_change_ha",
+        "value": 14,
+        "unit": "ha",
+        "cloud_cover_pct": 18,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional comparison from 2025-10-15 to 2026-10-15 shows 14 ha classified as newly built-up land.",
+        "limitations": "Classification changes may reflect seasonal differences or misclassification. This is not evidence of legal status, ownership or planning approval.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.6339,
+          1.2949
+        ]
+      },
+      "properties": {
+        "id": "LANDUSE-038",
+        "title": "Tuas \u00b7 Land-use change",
+        "location": "Tuas",
+        "state": "West Region",
+        "latitude": 1.2949,
+        "longitude": 103.6339,
+        "theme": "land-use",
+        "observation_date": "2026-10-15",
+        "baseline_date": "2025-10-15",
+        "sensor": "Landsat-like optical",
+        "metric": "built_up_change_ha",
+        "value": 25,
+        "unit": "ha",
+        "cloud_cover_pct": 24,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional comparison from 2025-10-15 to 2026-10-15 shows 25 ha classified as newly built-up land.",
+        "limitations": "Classification changes may reflect seasonal differences or misclassification. This is not evidence of legal status, ownership or planning approval.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           101.4456,
           3.0449
         ]
@@ -3189,6 +4119,161 @@
         "cloud_cover_pct": 31,
         "quality": "limited",
         "description": "The fictional comparison from 2025-10-15 to 2026-10-15 suggests 2.4 m of shoreline retreat in a sample coastal sector.",
+        "limitations": "Tides, georeferencing and pixel size affect shoreline estimates. These invented values do not demonstrate real erosion.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8607,
+          1.2834
+        ]
+      },
+      "properties": {
+        "id": "COASTAL-029",
+        "title": "Marina Bay \u00b7 Coastal observation",
+        "location": "Marina Bay",
+        "state": "Central Region",
+        "latitude": 1.2834,
+        "longitude": 103.8607,
+        "theme": "coastal",
+        "observation_date": "2026-10-15",
+        "baseline_date": "2025-10-15",
+        "sensor": "Sentinel-2-like optical",
+        "metric": "shoreline_retreat_m",
+        "value": 4.1,
+        "unit": "m",
+        "cloud_cover_pct": 9,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional comparison from 2025-10-15 to 2026-10-15 suggests 4.1 m of shoreline retreat in a sample coastal sector.",
+        "limitations": "Tides, georeferencing and pixel size affect shoreline estimates. These invented values do not demonstrate real erosion.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.9915,
+          1.3644
+        ]
+      },
+      "properties": {
+        "id": "COASTAL-032",
+        "title": "Changi \u00b7 Coastal observation",
+        "location": "Changi",
+        "state": "East Region",
+        "latitude": 1.3644,
+        "longitude": 103.9915,
+        "theme": "coastal",
+        "observation_date": "2026-10-15",
+        "baseline_date": "2025-10-15",
+        "sensor": "Sentinel-2-like optical",
+        "metric": "shoreline_retreat_m",
+        "value": 9.2,
+        "unit": "m",
+        "cloud_cover_pct": 24,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional comparison from 2025-10-15 to 2026-10-15 suggests 9.2 m of shoreline retreat in a sample coastal sector.",
+        "limitations": "Tides, georeferencing and pixel size affect shoreline estimates. These invented values do not demonstrate real erosion.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.789,
+          1.4382
+        ]
+      },
+      "properties": {
+        "id": "COASTAL-033",
+        "title": "Woodlands \u00b7 Coastal observation",
+        "location": "Woodlands",
+        "state": "North Region",
+        "latitude": 1.4382,
+        "longitude": 103.789,
+        "theme": "coastal",
+        "observation_date": "2026-10-15",
+        "baseline_date": "2025-10-15",
+        "sensor": "Sentinel-2-like optical",
+        "metric": "shoreline_retreat_m",
+        "value": 1.9,
+        "unit": "m",
+        "cloud_cover_pct": 12,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional comparison from 2025-10-15 to 2026-10-15 suggests 1.9 m of shoreline retreat in a sample coastal sector.",
+        "limitations": "Tides, georeferencing and pixel size affect shoreline estimates. These invented values do not demonstrate real erosion.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.9072,
+          1.3984
+        ]
+      },
+      "properties": {
+        "id": "COASTAL-035",
+        "title": "Punggol \u00b7 Coastal observation",
+        "location": "Punggol",
+        "state": "North-East Region",
+        "latitude": 1.3984,
+        "longitude": 103.9072,
+        "theme": "coastal",
+        "observation_date": "2026-10-15",
+        "baseline_date": "2025-10-15",
+        "sensor": "Sentinel-2-like optical",
+        "metric": "shoreline_retreat_m",
+        "value": 5.3,
+        "unit": "m",
+        "cloud_cover_pct": 9,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional comparison from 2025-10-15 to 2026-10-15 suggests 5.3 m of shoreline retreat in a sample coastal sector.",
+        "limitations": "Tides, georeferencing and pixel size affect shoreline estimates. These invented values do not demonstrate real erosion.",
+        "synthetic": true,
+        "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.6339,
+          1.2949
+        ]
+      },
+      "properties": {
+        "id": "COASTAL-038",
+        "title": "Tuas \u00b7 Coastal observation",
+        "location": "Tuas",
+        "state": "West Region",
+        "latitude": 1.2949,
+        "longitude": 103.6339,
+        "theme": "coastal",
+        "observation_date": "2026-10-15",
+        "baseline_date": "2025-10-15",
+        "sensor": "Sentinel-2-like optical",
+        "metric": "shoreline_retreat_m",
+        "value": 10.4,
+        "unit": "m",
+        "cloud_cover_pct": 24,
+        "quality": "usable for classroom exercise",
+        "description": "The fictional comparison from 2025-10-15 to 2026-10-15 suggests 10.4 m of shoreline retreat in a sample coastal sector.",
         "limitations": "Tides, georeferencing and pixel size affect shoreline estimates. These invented values do not demonstrate real erosion.",
         "synthetic": true,
         "provenance": "Invented by the workshop data generator; not downloaded satellite measurements."

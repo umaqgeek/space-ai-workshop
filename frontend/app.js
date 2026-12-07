@@ -68,7 +68,7 @@ document.addEventListener('click', event => {
 window.addEventListener('resize', hideNote);
 document.addEventListener('scroll', event => { if (!assistantTooltip.contains(event.target)) hideNote(); }, true);
 const titles = {assistant:'Intelligence assistant', explorer:'Data explorer', architecture:'Architecture', quiz:'AI Showdown', admin:'Admin'};
-let records = [], latest = null, malaysiaOutline = null;
+let records = [], latest = null, malaysiaOutline = null, singaporeOutline = null;
 // Deliberately kept in memory: every page load starts a fresh session.
 let chatSessionId = null, conversations = [], viewingHistory = false, chatBusy = false;
 let historyOffset = null, historyLoading = false;
@@ -79,6 +79,8 @@ let adminEntryRevealed = false;
 let permissions = {excerpt_only:true, allow_record_updates:false};
 try { adminToken = localStorage.getItem(ADMIN_STORAGE_KEY) || ''; } catch (error) { /* Storage may be unavailable. */ }
 const canUpdateRecords = () => permissionsReady && (isAdmin || permissions.allow_record_updates);
+const singaporeRegions = ['Central Region', 'East Region', 'North Region', 'North-East Region', 'West Region'];
+const recordCountry = record => singaporeRegions.includes(record.state) ? 'Singapore' : 'Malaysia';
 const malaysianStates = ['Johor', 'Kedah', 'Kelantan', 'Melaka', 'Negeri Sembilan', 'Pahang', 'Penang', 'Perak', 'Perlis', 'Sabah', 'Sarawak', 'Selangor', 'Terengganu', 'Kuala Lumpur', 'Putrajaya', 'Labuan'];
 function showView(view) {
   hideNote();
@@ -177,7 +179,7 @@ function sourceCard(record, inAnswer = false) {
     return `<details class="source" open><summary><span class="tag">${r.id}</span>${r.title}</summary>${recordEditor(record)}</details>`;
   }
   return `<details class="source"><summary><span class="tag">${r.id}</span>${r.title}</summary>
-    <p>${r.description}</p><dl><dt>State / federal territory</dt><dd>${r.state}</dd><dt>Observation date</dt><dd>${r.observation_date}</dd>
+    <p>${r.description}</p><dl><dt>Country</dt><dd>${recordCountry(record)}</dd><dt>State / territory / region</dt><dd>${r.state}</dd><dt>Observation date</dt><dd>${r.observation_date}</dd>
     <dt>Baseline date</dt><dd>${r.baseline_date || 'Not applicable'}</dd><dt>Coordinates</dt><dd>${r.latitude}° N, ${r.longitude}° E</dd>
     <dt>Sensor example</dt><dd>${r.sensor}</dd><dt>Metric</dt><dd>${r.metric}: <strong>${r.value} ${r.unit}</strong></dd>
     <dt>Cloud cover</dt><dd>${r.cloud_cover_pct}%${record.theme === 'flood' ? ' (not used for radar; placeholder)' : ''}</dd>
@@ -194,7 +196,7 @@ function recordEditor(record) {
     <div class="record-fields">
       ${field('title', 'Title', 'text', 'maxlength="200"')}
       ${field('location', 'Location', 'text', 'maxlength="100"')}
-      <label for="record-state">State / federal territory<select id="record-state" name="state" required>${malaysianStates.map(state => `<option ${editDraft.state === state ? 'selected' : ''}>${escapeHtml(state)}</option>`).join('')}</select></label>
+      <label for="record-state">State / territory / region<select id="record-state" name="state" required>${[...malaysianStates, ...singaporeRegions].map(state => `<option ${editDraft.state === state ? 'selected' : ''}>${escapeHtml(state)}</option>`).join('')}</select></label>
       ${field('observation_date', 'Observation date', 'date')}
       ${record.baseline_date ? field('baseline_date', 'Baseline date', 'date') : ''}
       ${field('latitude', 'Latitude', 'number', 'min="-90" max="90" step="any"')}
@@ -445,6 +447,10 @@ $('show-prompt').addEventListener('click', async () => {
   catch (error) {output.textContent = error.message; output.hidden = false;}
 });
 
+function projectSingapore(longitude, latitude) {
+  return [40 + (longitude - 103.58) * 700, 805 - (latitude - 1.15) * 700];
+}
+
 function projectLocation(longitude, latitude) {
   const east = longitude > 108;
   const scale = east ? 210 / 11 : 210 / 6;
@@ -453,11 +459,12 @@ function projectLocation(longitude, latitude) {
   return [x, y];
 }
 
-function outlinePaths() {
-  if (!malaysiaOutline) return '';
-  return malaysiaOutline.geometry.coordinates.map(polygon => {
+function outlinePaths(outline = malaysiaOutline, project = projectLocation) {
+  if (!outline) return '';
+  const polygons = outline.geometry.type === 'Polygon' ? [outline.geometry.coordinates] : outline.geometry.coordinates;
+  return polygons.map(polygon => {
     const path = polygon.map(ring => ring.map(([lon, lat], index) => {
-      const [x, y] = projectLocation(lon, lat);
+      const [x, y] = project(lon, lat);
       return `${index ? 'L' : 'M'}${x.toFixed(2)},${y.toFixed(2)}`;
     }).join(' ') + ' Z').join(' ');
     return `<path d="${path}" fill="#25385b" stroke="#647aaa" stroke-width="0.8" fill-rule="evenodd" stroke-linejoin="round"/>`;
@@ -467,7 +474,8 @@ function outlinePaths() {
 function renderExplorer() {
   const query = $('data-search').value.toLowerCase();
   const theme = $('data-theme').value;
-  const filtered = records.filter(r => (theme === 'all' || r.theme === theme) && JSON.stringify(r).toLowerCase().includes(query));
+  const country = $('data-country').value;
+  const filtered = records.filter(r => (country === 'all' || recordCountry(r) === country) && (theme === 'all' || r.theme === theme) && (recordCountry(r) + JSON.stringify(r)).toLowerCase().includes(query));
   $('record-summary').textContent = `${filtered.length} of ${records.length} observations · expand an application group, then a record`;
   const openGroups = new Set([...$('records-list').querySelectorAll('[data-record-group][open]')].map(group => group.dataset.recordGroup));
   const applications = {flood:'Flood monitoring', vegetation:'Vegetation', 'land-use':'Land-use change', coastal:'Coastal observations'};
@@ -479,14 +487,15 @@ function renderExplorer() {
   }).join('') || '<div class="card">No records match. Try another search or application.</div>';
   const sites = [...new Map(filtered.map(r => [JSON.stringify([r.location, r.state, r.longitude, r.latitude]), r])).values()];
   const points = sites.map(r => {
-    const [x, y] = projectLocation(r.longitude, r.latitude);
+    const [x, y] = recordCountry(r) === 'Singapore' ? projectSingapore(r.longitude, r.latitude) : projectLocation(r.longitude, r.latitude);
     const labelX = x > 390 ? x-9 : x+9;
-    const label = escapeHtml(`${r.location}, ${r.state}`);
+    const label = escapeHtml(`${r.location}, ${r.state}, ${recordCountry(r)}`);
     return `<g class="map-point" tabindex="0" role="img" aria-label="${label}: ${r.latitude}, ${r.longitude}"><title>${label}: ${r.latitude}, ${r.longitude}</title><circle cx="${x}" cy="${y}" r="5" fill="#818cf8" stroke="white" stroke-width="2"/><text class="map-label" x="${labelX}" y="${y-10}" text-anchor="${x>390?'end':'start'}" fill="#e2e8f0" font-size="12" stroke="white" stroke-width="3" paint-order="stroke">${label}</text></g>`;
   }).join('');
-  $('location-map').innerHTML = `<defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="#ffffff1a" stroke-width="1"/></pattern></defs><rect width="500" height="480" fill="url(#grid)"/><text x="25" y="25" font-size="11" fill="#b3bfd4">N ↑</text><text x="25" y="50" font-size="12" fill="#e2e8f0">Peninsular Malaysia</text><text x="275" y="50" font-size="12" fill="#e2e8f0">East Malaysia</text><path d="M250 65V430" stroke="#ffffff1a" stroke-dasharray="4 4"/><text x="25" y="458" font-size="10" fill="#b3bfd4">99–105° E · 0.5–7.5° N</text><text x="275" y="458" font-size="10" fill="#b3bfd4">109–120° E · 0.5–7.5° N</text><g aria-hidden="true" pointer-events="none">${outlinePaths()}</g>${points}`;
+  $('location-map').innerHTML = `<defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="#ffffff1a" stroke-width="1"/></pattern></defs><rect width="500" height="850" fill="url(#grid)"/><text x="25" y="25" font-size="11" fill="#b3bfd4">N ↑</text><text x="25" y="50" font-size="12" fill="#e2e8f0">Peninsular Malaysia</text><text x="275" y="50" font-size="12" fill="#e2e8f0">East Malaysia</text><path d="M250 65V430" stroke="#ffffff1a" stroke-dasharray="4 4"/><text x="25" y="458" font-size="10" fill="#b3bfd4">99–105° E · 0.5–7.5° N</text><text x="275" y="458" font-size="10" fill="#b3bfd4">109–120° E · 0.5–7.5° N</text><g aria-hidden="true" pointer-events="none">${outlinePaths()}${outlinePaths(singaporeOutline, projectSingapore)}</g><path d="M20 475H480" stroke="#ffffff1a"/><text x="25" y="500" font-size="12" fill="#e2e8f0">Singapore · enlarged</text><text x="25" y="835" font-size="10" fill="#b3bfd4">103.58–104.10° E · 1.15–1.50° N</text>${points}`;
 }
 function setEditorControls() {
+  $('data-country').disabled = Boolean(editingRecord) || importingCsv;
   $('data-theme').disabled = Boolean(editingRecord) || importingCsv;
   $('data-search').disabled = Boolean(editingRecord) || importingCsv;
   $('csv-file').disabled = Boolean(editingRecord) || importingCsv || !datasetReady || !canUpdateRecords();
@@ -597,6 +606,7 @@ $('csv-import-form').addEventListener('submit', async event => {
 });
 $('data-search').addEventListener('input',renderExplorer);
 $('data-theme').addEventListener('change',renderExplorer);
+$('data-country').addEventListener('change',renderExplorer);
 
 function download(name, data) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
@@ -619,7 +629,10 @@ async function init() {
     $('connection').textContent='Dataset ready';
     renderExplorer();
     try {
-      malaysiaOutline = await api('/maps/malaysia.geojson');
+      const outlines = await Promise.allSettled([api('/maps/malaysia.geojson'), api('/maps/singapore.geojson')]);
+      malaysiaOutline = outlines[0].status === 'fulfilled' ? outlines[0].value : null;
+      singaporeOutline = outlines[1].status === 'fulfilled' ? outlines[1].value : null;
+      if (!malaysiaOutline || !singaporeOutline) $('map-caption').textContent = 'Some map outlines are unavailable. Location markers remain visible in the labelled country panels.';
       if (!editingRecord) renderExplorer();
     } catch (error) {
       $('map-caption').textContent = 'Map outline unavailable. Location dots remain visible; hover or focus a point for its place name.';

@@ -45,6 +45,23 @@ class RetrievalTests(unittest.TestCase):
                 self.assertEqual(len(sources), count)
                 self.assertTrue(all(r['state'] == state for r in sources))
 
+    def test_singapore_country_and_region_filters(self):
+        from data.generate_data import SINGAPORE_REGIONS, country_for_state
+        for country, count in [('Singapore', 10), ('Malaysia', 28)]:
+            sources = rag.retrieve(f'list all flood observations in {country}', self.records)
+            self.assertEqual(len(sources), count)
+            self.assertTrue(all(country_for_state(r['state']) == country for r in sources))
+        for region in SINGAPORE_REGIONS:
+            sources = rag.retrieve(f'flood observations in Singapore {region}', self.records)
+            self.assertEqual(len(sources), 2)
+            self.assertEqual({r['state'] for r in sources}, {region})
+        self.assertEqual(len(rag.retrieve('list all Singapore observations', self.records)), 35)
+        ranked = rag.retrieve('top 3 flood observations in Singapore', self.records)
+        expected = sorted((r for r in self.records if r['theme'] == 'flood'
+                           and r['state'] in SINGAPORE_REGIONS), key=lambda r: -r['value'])[:3]
+        self.assertEqual([r['id'] for r in ranked], [r['id'] for r in expected])
+        self.assertEqual(rag.retrieve('coastal observations in Bishan Singapore', self.records), [])
+
     def test_comparison_across_east_and_peninsular_malaysia(self):
         sources = rag.retrieve('Compare vegetation in Kuching and George Town', self.records)
         self.assertEqual({r['location'] for r in sources}, {'Kuching', 'George Town'})
@@ -55,7 +72,7 @@ class RetrievalTests(unittest.TestCase):
         self.assertGreater(len({r['location'] for r in sources}), 1)
 
     def test_default_retrieval_has_no_source_cap(self):
-        self.assertEqual(len(rag.retrieve('flood', self.records)), 28)
+        self.assertEqual(len(rag.retrieve('flood', self.records)), 38)
 
     def test_nationwide_top_five_are_computed_from_all_records(self):
         question = 'from all data, list top 5 worst flood in Malaysia, including all states'
@@ -80,10 +97,10 @@ class RetrievalTests(unittest.TestCase):
         with patch('rag_server.rag.urllib.request.urlopen') as call:
             result = rag.ask('List all flood observations', self.records, mode='qwen')
         call.assert_not_called()
-        self.assertEqual(len(result['sources']), 28)
-        self.assertEqual(len(rag.citation_ids(result['answer'])), 28)
-        self.assertIn('28.', result['answer'])
-        self.assertEqual(len(rag.ask('List all observations', self.records)['sources']), 103)
+        self.assertEqual(len(result['sources']), 38)
+        self.assertEqual(len(rag.citation_ids(result['answer'])), 38)
+        self.assertIn('38.', result['answer'])
+        self.assertEqual(len(rag.ask('List all observations', self.records)['sources']), 138)
         self.assertEqual(len(rag.ask('Compare Kuching and Kota Kinabalu', self.records)['sources']), 7)
 
     def test_ambiguous_rankings_and_missing_data(self):
@@ -187,16 +204,17 @@ class RetrievalTests(unittest.TestCase):
 class DataTests(unittest.TestCase):
     def test_nationwide_coverage_and_theme_availability(self):
         records = rag.load_records()
-        self.assertEqual(len({r['location'] for r in records}), 28)
+        self.assertEqual(len({r['location'] for r in records}), 38)
         self.assertEqual({r['state'] for r in records}, {
             'Johor', 'Kedah', 'Kelantan', 'Melaka', 'Negeri Sembilan', 'Pahang',
             'Penang', 'Perak', 'Perlis', 'Sabah', 'Sarawak', 'Selangor',
             'Terengganu', 'Kuala Lumpur', 'Putrajaya', 'Labuan',
+            'Central Region', 'East Region', 'North Region', 'North-East Region', 'West Region',
         })
         for place in {r['location'] for r in records}:
             themes = {r['theme'] for r in records if r['location'] == place}
             self.assertTrue({'flood', 'vegetation', 'land-use'} <= themes)
-        self.assertEqual(sum(r['theme'] == 'coastal' for r in records), 19)
+        self.assertEqual(sum(r['theme'] == 'coastal' for r in records), 24)
 
     def test_generator_reproduces_bundled_exports(self):
         import contextlib
@@ -214,7 +232,7 @@ class DataTests(unittest.TestCase):
         with (ROOT / 'data/sample-data/observations.csv').open() as f:
             rows = list(csv.DictReader(f))
         geo = json.loads((ROOT / 'data/sample-data/observations.geojson').read_text())
-        self.assertEqual(len(records), 103)
+        self.assertEqual(len(records), 138)
         self.assertEqual({r['id'] for r in records}, {r['id'] for r in rows})
         self.assertEqual(geo['type'], 'FeatureCollection')
         self.assertEqual([f['properties'] for f in geo['features']], records)
@@ -258,7 +276,7 @@ class HttpTests(unittest.TestCase):
     def test_page_assets_and_downloads(self):
         for path in ('/', '/app.js', '/styles.css', '/api/health', '/api/records', '/api/prompt',
                      '/diagrams/architecture.svg', '/diagrams/process-flow.svg',
-                     '/diagrams/plain-language-flow.svg', '/maps/malaysia.geojson',
+                     '/diagrams/plain-language-flow.svg', '/maps/malaysia.geojson', '/maps/singapore.geojson',
                      '/sample-data/observations.csv', '/sample-data/observations.json',
                      '/sample-data/observations.geojson'):
             with self.subTest(path=path):
@@ -281,7 +299,7 @@ class HttpTests(unittest.TestCase):
     def test_api_has_no_legacy_source_cap(self):
         status, body, _ = self.request('/api/ask', json.dumps({'question': 'list all flood observations', 'top_k': 3}).encode())
         self.assertEqual(status, 200)
-        self.assertEqual(len(json.loads(body)['sources']), 28)
+        self.assertEqual(len(json.loads(body)['sources']), 38)
 
     def test_bad_inputs_return_client_errors(self):
         payloads = [b'{', b'[]', b'null', b'\xff', b'{}', b'{"question":3}',

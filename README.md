@@ -41,7 +41,7 @@ server has no authentication and is not intended for public internet hosting.
   and limits.
 - **Data explorer:** browse collapsible application groups, search and edit records,
   import CSV updates or new observations, inspect location markers on a
-  Malaysia outline map, and download the current corpus as CSV, JSON or GeoJSON.
+  Malaysia and Singapore outline map, and download the current corpus as CSV, JSON or GeoJSON.
 - **Response export:** download an answer and its retrieved sources as JSON.
 - **Architecture:** view the system architecture and request process flow, with
   downloadable SVG diagrams covering deployment, retrieval and model fallback,
@@ -294,8 +294,8 @@ required. BM25 scores indicate lexical relevance, not factual confidence.
 
 ## Reuse for another space-tech project
 
-The separate [sample-data folder](data/sample-data/README.md) contains 103 invented
-observations across 28 locations across all 13 Malaysian states and three federal territories and four themes. These are example
+The separate [sample-data folder](data/sample-data/README.md) contains 138 invented
+observations across 38 locations covering all 13 Malaysian states, three federal territories and Singapore’s five planning regions and four themes. These are example
 inputs, not real satellite measurements or imagery.
 
 1. Use `data/sample-data/observations.json` and its data dictionary as the record

@@ -48,6 +48,18 @@ class ConversationTests(unittest.TestCase):
         unknown = self.follow_up('What is the mass of Jupiter?')
         self.assertEqual(unknown['sources'], [])
 
+    def test_country_follow_up_replaces_place_and_preserves_country(self):
+        singapore = self.follow_up('What about Singapore?')
+        self.assertEqual(len(singapore['sources']), 10)
+        self.assertNotIn('Klang', singapore['retrieval_question'])
+        singapore['question'] = 'What about Singapore?'
+        summary = rag.ask('Explain their limitations', self.records, conversation=[singapore])
+        self.assertEqual(len(summary['sources']), 10)
+        self.assertIn('Singapore', summary['retrieval_question'])
+        malaysia = rag.ask('What about Malaysia?', self.records, conversation=[singapore])
+        self.assertEqual(len(malaysia['sources']), 28)
+        self.assertNotIn('Singapore', malaysia['retrieval_question'])
+
     def test_follow_up_ranking_stays_computed(self):
         first = dict(rag.ask('flood in Sabah', self.records), question='flood in Sabah')
         with patch('rag_server.rag.generate_text') as model:

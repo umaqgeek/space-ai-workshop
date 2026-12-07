@@ -82,6 +82,7 @@ class Request:
                  '/robots.txt': ROOT / 'frontend/robots.txt',
                  '/sitemap.xml': ROOT / 'frontend/sitemap.xml',
                  '/maps/malaysia.geojson': ROOT / 'frontend/maps/malaysia.geojson',
+                 '/maps/singapore.geojson': ROOT / 'frontend/maps/singapore.geojson',
                  '/diagrams/architecture.svg': ROOT / 'docs/diagrams/architecture.svg',
                  '/diagrams/process-flow.svg': ROOT / 'docs/diagrams/process-flow.svg',
                  '/diagrams/plain-language-flow.svg': ROOT / 'docs/diagrams/plain-language-flow.svg',

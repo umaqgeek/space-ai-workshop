@@ -35,7 +35,26 @@ SITES = [
     ('Putrajaya', 'Putrajaya', 2.9264, 101.6964, False),
     ('Labuan', 'Labuan', 5.2831, 115.2308, True),
     ('Tawau', 'Sabah', 4.2448, 117.8912, True),
+    ('Marina Bay', 'Central Region', 1.2834, 103.8607, True),
+    ('Bishan', 'Central Region', 1.3526, 103.8352, False),
+    ('Tampines', 'East Region', 1.3496, 103.9568, False),
+    ('Changi', 'East Region', 1.3644, 103.9915, True),
+    ('Woodlands', 'North Region', 1.4382, 103.7890, True),
+    ('Yishun', 'North Region', 1.4304, 103.8354, False),
+    ('Punggol', 'North-East Region', 1.3984, 103.9072, True),
+    ('Sengkang', 'North-East Region', 1.3868, 103.8914, False),
+    ('Jurong East', 'West Region', 1.3329, 103.7436, False),
+    ('Tuas', 'West Region', 1.2949, 103.6339, True),
 ]
+SINGAPORE_REGIONS = {'Central Region', 'East Region', 'North Region',
+                     'North-East Region', 'West Region'}
+
+
+def country_for_state(state):
+    """Keep the existing state column compatible with CSV imports and saved edits."""
+    return 'Singapore' if state in SINGAPORE_REGIONS else 'Malaysia'
+
+
 THEMES = {
     'flood': ('Flood observation', 'Sentinel-1-like radar', 'inundated_area_ha', 'ha',
               [142, 68, 94, 37, 119, 83],

@@ -151,7 +151,7 @@ class CsvImportTests(unittest.TestCase):
         self.assertEqual(status, 200, result)
         self.assertEqual((result['updated'], result['added']), (1, 1))
         records = record_store.get_records()
-        self.assertEqual(len(records), 104)
+        self.assertEqual(len(records), 139)
         new = next(r for r in records if r['id'] == 'FLOOD-999')
         self.assertTrue(new['synthetic'])
         self.assertIn('999.0 ha', new['description'])
@@ -164,7 +164,19 @@ class CsvImportTests(unittest.TestCase):
             self.assertIn(b'FLOOD-999', body)
         self.assertEqual(self.save({'value': 1000}, new, new['id'])[0], 200)
         self.assertEqual(self.save({'value': 50})[0], 409)
-        self.assertEqual(len(rag.load_records()), 103)
+        self.assertEqual(len(rag.load_records()), 138)
+
+    def test_singapore_records_can_be_edited_and_imported(self):
+        original = next(r for r in record_store.get_records() if r['location'] == 'Punggol')
+        status, payload = self.save({'value': 123}, original, original['id'])
+        self.assertEqual(status, 200)
+        updated = json.loads(payload)['record']
+        self.assertEqual(updated['state'], 'North-East Region')
+        status, result = self.upload([dict(updated, value=124)])
+        self.assertEqual(status, 200, result)
+        self.assertEqual(result['updated'], 1)
+        result = rag.ask('top 1 flood observations in Punggol Singapore', record_store.get_records())
+        self.assertEqual(result['sources'][0]['value'], 124)
 
     def test_partial_updates_and_utf8_bom_export_round_trip(self):
         status, result = self.upload(text='\ufeffid,value\r\nFLOOD-001,321\r\n')
@@ -173,7 +185,7 @@ class CsvImportTests(unittest.TestCase):
         text = record_store.export_records(record_store.get_records(), 'csv').decode()
         status, result = self.upload(text=text)
         self.assertEqual(status, 200, result)
-        self.assertEqual(result['updated'], 103)
+        self.assertEqual(result['updated'], 138)
 
     def test_invalid_uploads_are_atomic_and_report_rows(self):
         invalid_rows = [dict(self.original, id='FLOOD-999', value='NaN'),
@@ -189,7 +201,7 @@ class CsvImportTests(unittest.TestCase):
                 self.assertEqual(status, 400, result)
                 self.assertIn('row 3', result['error'])
                 self.assertEqual(record_store.get_records()[0], self.original)
-                self.assertEqual(len(record_store.get_records()), 103)
+                self.assertEqual(len(record_store.get_records()), 138)
 
     def test_csv_shape_limits_and_duplicate_ids(self):
         for text in ('id,value\n', 'value\n123\n', 'id,id\nFLOOD-001,FLOOD-001\n',

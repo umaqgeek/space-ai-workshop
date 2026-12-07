@@ -62,7 +62,7 @@ def validated_edit(original, changes):
             raise ValueError(f'{field} must contain 1–{maximum} characters.')
         record[field] = value.strip()
     if not isinstance(record['state'], str) or record['state'] not in STATES:
-        raise ValueError('Select a Malaysian state or federal territory.')
+        raise ValueError('Select a Malaysian state/federal territory or Singapore planning region.')
     for field, minimum, maximum in [('latitude', -90, 90), ('longitude', -180, 180),
                                      ('cloud_cover_pct', 0, 100),
                                      ('value', -1 if record['theme'] == 'vegetation' else 0,

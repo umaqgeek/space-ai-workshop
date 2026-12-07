@@ -26,7 +26,7 @@ def retrieval_question(question, history, records, theme='all'):
     from rag_server.rag import THEME_TOKENS, ranking_request, tokens
 
     def mentioned(name, text):
-        return re.search(r'\b' + re.escape(name) + r'\b', text, re.I) is not None
+        return re.search(r'(?<![\w-])' + re.escape(name) + r'(?![\w-])', text, re.I) is not None
 
     def topics(text):
         words = set(tokens(text))
@@ -36,6 +36,7 @@ def retrieval_question(question, history, records, theme='all'):
     states = {record['state'] for record in records}
     current_places = {place for place in places if mentioned(place, question)}
     current_states = {state for state in states if mentioned(state, question)}
+    current_countries = {name for name in ('Malaysia', 'Singapore') if mentioned(name, question)}
     current_topics = topics(question)
     follow_up = bool(re.search(
         r'\b(it|its|they|them|their|there|this|that|these|those|same|previous|above)\b'
@@ -43,7 +44,7 @@ def retrieval_question(question, history, records, theme='all'):
         r'|\b(details|explain more|tell me more|limitations|sensor|quality|risks|uncertainty|'
         r'summari[sz]e|summary|shorter|simpler|expand|translate|rephrase)\b', question, re.I))
     # A place-only question, e.g. "Kuching?", keeps the preceding application.
-    follow_up = follow_up or bool(current_places or current_states) and not current_topics
+    follow_up = follow_up or bool(current_places or current_states or current_countries) and not current_topics
     follow_up = follow_up or bool(ranking_request(question)) and not current_topics
     if not follow_up:
         return question
@@ -59,16 +60,17 @@ def retrieval_question(question, history, records, theme='all'):
             prior_topics = {source['theme'] for source in previous.get('sources', [])}
     prior_places = {place for place in places if mentioned(place, prior_query)}
     prior_states = {state for state in states if mentioned(state, prior_query)}
+    prior_countries = {name for name in ('Malaysia', 'Singapore') if mentioned(name, prior_query)}
     additions = []
     if not current_topics and theme == 'all' and len(prior_topics) == 1:
         additions.extend(sorted(prior_topics))
-    nationwide = bool(re.search(r'\b(malaysia|nationwide|all states|whole country|everywhere)\b', question, re.I))
+    nationwide = bool(re.search(r'\b(malaysia|singapore|nationwide|all states|whole country|everywhere)\b', question, re.I))
     comparing = bool(re.search(r'\b(compare|comparison|versus|vs)\b', question, re.I))
     if not nationwide:
         if comparing and current_places and not current_states:
             additions.extend(sorted(prior_places - current_places))
         elif not current_places and not current_states:
-            additions.extend(sorted(prior_places or prior_states))
+            additions.extend(sorted(prior_places or prior_states or prior_countries))
     # Web-only subjects may have no place or application in the teaching corpus.
     if not additions and not (current_places or current_states or current_topics or nationwide):
         additions.append('Previous question: ' + prior_query[:1000])
